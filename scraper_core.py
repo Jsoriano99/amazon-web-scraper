@@ -33,16 +33,9 @@ def get_product_details(page: Page, product_url: str) -> Product:
     title = page.locator("span#productTitle").inner_text().strip()
 
     # Precio (primer .a-offscreen suele ser el bueno)
-    price_locator = page.locator(".a-offscreen").first
-
-
-    # price = price_locator.inner_text().strip()  ESTA FUNCIONA
-
-    try:
-        price = price_locator.inner_text().strip()
-    except Exception:
-        # Si por lo que sea no hay precio (producto sin stock, formato raro, etc.)
-        price = "N/A"
+    # Si no hay ninguno (producto sin stock, por ejemplo), se marca como "N/A"
+    price_locator = page.locator(".a-offscreen")
+    price = price_locator.first.inner_text().strip() if price_locator.count() else "N/A"
 
     return Product(
         product_url=product_url,
